@@ -9,9 +9,9 @@
 export async function getJSON(url) {
   const a = await fetch(url)
   if (!a.ok) {
-    throw new Error (`HTTP ${a.status}`)
+    throw new Error (`HTTP ${a.status}`);
   }
-  return a.JSON
+  return a.json()
   // TODO Task 1
 }
 
@@ -19,17 +19,24 @@ export async function getJSON(url) {
 //   Hint: one line that uses getJSON and a template literal: `${base}/api/menu`
 export async function getMenu(base = "") {
   // TODO Task 2
+  return await getJSON(`${base}/api/menu`);
 }
 
 // Task 3 — one item: GET /api/menu/<id>   (an unknown id throws "HTTP 404")
 export async function getItem(id, base = "") {
-  // TODO Task 3
+  return await getJSON(`${base}/api/menu/${id}`)
 }
 
 // Task 4 — the shop (GET /api/shop) AND the menu, fetched at the same time with Promise.all.
 //   Returns { shop, menu }
 export async function getPageData(base = "") {
   // TODO Task 4
+  const [shop,menu] = await Promise.all ([
+    getJSON(`${base}/api/shop`),
+    getMenu(base),]
+    
+  )
+  return {shop, menu};
 }
 
 // Task 8 (Part D, solo) — current weather in Chiang Mai from the public Open-Meteo API.
