@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Name** | _your full name_ |
-| **Nickname** | _your nickname_ |
-| **Student ID** | _6xxxxxxxx_ |
+| **Name** | _jiratheep subsanor_ |
+| **Nickname** | _seiki_ |
+| **Student ID** | _692115009_ |
 | **Section** | 701 |
 
 ## How to run
@@ -30,4 +30,4 @@ _Write 2–3 sentences in your own words: why does `fetch` need `await` twice? W
 
 ## AI-use statement
 
-_Did you use an AI tool in this lab? If yes, which one and for what. If no, write "No AI tools used."_
+_yes i use gemini to explain about aPI AND write some code that i read alrady_

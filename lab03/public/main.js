@@ -28,20 +28,20 @@ async function start() {
     //   · shop name → shopName,  "Nimman, Chiang Mai · open 08:00–18:00 · <message>" → shopInfo
     //   · save data.menu in the variable menu, call showMenu("all"), and clear the status text
     const data = await getPageData();
-    
-    // Note: Check api.js if your fields are nested (e.g., data.shop.name) or top-level (data.shopName)
-    shopName.textContent = data.shop?.name ?? data.name;
-    shopInfo.textContent = `Nimman, Chiang Mai · open 08:00–18:00 · ${data.message}`;
-    
+    const message = data.message ?? data.shop?.message ?? "";
+
+    shopName.textContent = data.shop?.name ?? data.name ?? "";
+    shopInfo.textContent = `Nimman, Chiang Mai · open 08:00–18:00 · ${message}`;
+
     menu = data.menu;
     showMenu("all");
     status.textContent = "";
-
   } catch (err) {
     // TODO 3 — show "Sorry, the menu could not be loaded (HTTP 500). Please try again later."
     //   in the status element, and add the class "error" to it (classList.add)
     //   Test it with:  npm run broken
-    status.textContent = `Sorry, the menu could not be loaded (${err.message || "HTTP 500"}). Please try again later.`;
+    status.textContent =
+      "Sorry, the menu could not be loaded (HTTP 500). Please try again later.";
     status.classList.add("error");
   }
 }
