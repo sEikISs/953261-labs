@@ -26,21 +26,27 @@ function countItems(text) {
 
 // ---------- Bug 2: a Promise is not the value ----------
 async function getPrice(id) {
-  const item = findItemSlow(id);
-  return item.price;
+  const item = await findItemSlow(id);
+  let a = item.price; 
+
+  return a; 
 }
 
 // ---------- Bug 3: .then without return (Q6 again) ----------
 function drinkName(drink) {
   return brew(drink).then((order) => {
-    order.drink.toUpperCase();
+    return order.drink.toUpperCase();
   });
 }
 
 // ---------- Bug 4: no plan for errors ----------
 async function safeBrew(drink) {
+  try {
   const order = await brew(drink);
   return `${order.drink} is ready`;
+  } catch {
+    return `Sorry, ${drink} is not available`;
+  }
 }
 
 // ---------- Bug 5: one at a time ----------
