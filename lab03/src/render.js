@@ -35,10 +35,13 @@ export function menuList(items) {
 
 // Task 7 — "all" returns the whole menu; "drink", "food" or "dessert" returns only that category.
 export function filterMenu(menu, category) {
-  if (category === "all") {
-    return menu;
+  if (!Array.isArray(menu)) return [];
+  if (!category || String(category).toLowerCase() === "all") {
+    return [...menu];
   }
 
-  return menu.filter((item) => item.category === category);
-
+  const target = String(category).toLowerCase();
+  return menu.filter(
+    (item) => item && String(item.category).toLowerCase() === target
+  );
 }
