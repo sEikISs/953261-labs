@@ -7,6 +7,11 @@
 //   If the server answers with an error status (404, 500…), throw new Error(`HTTP ${status}`).
 //   Hint: two awaits. res.ok is false for 404 and 500.
 export async function getJSON(url) {
+  const a = await fetch(url)
+  if (!a.ok) {
+    throw new Error (`HTTP ${a.status}`)
+  }
+  return a.JSON
   // TODO Task 1
 }
 
