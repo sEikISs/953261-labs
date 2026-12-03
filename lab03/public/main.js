@@ -59,10 +59,12 @@ buttons.forEach((button) => {
 // TODO 5 (Part D, solo) — the weather box: await getWeather() and put one line of text in #weather.
 //   If it fails (no internet), show "Weather is not available right now." — the menu must still work.
 async function loadWeather() {
+  const weather = document.getElementById("weather");
+  if (!weather) return;
+
   try {
-    const data = await getWeather();
-    // Adjust property names below (e.g., temp, condition, description) to match api.js
-    weather.textContent = `Chiang Mai: ${data.temp ?? data.temperature}°C · ${data.condition ?? data.description}`;
+    const { temperature, humidity } = await getWeather();
+    weather.textContent = `Chiang Mai: ${temperature}°C · Humidity ${humidity}%`;
   } catch (err) {
     weather.textContent = "Weather is not available right now.";
   }
