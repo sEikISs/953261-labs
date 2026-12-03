@@ -51,11 +51,7 @@ async function safeBrew(drink) {
 
 // ---------- Bug 5: one at a time ----------
 async function brewAll(drinks) {
-  const orders = [];
-  for (const drink of drinks) {
-    orders.push(await brew(drink));
-  }
-  return orders;
+  return Promise.all(drinks.map((d) => brew(d)))
 }
 
 // ---------- checks (do not edit) ----------
