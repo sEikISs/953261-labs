@@ -16,8 +16,9 @@ const TABLES = [
 function helloRoute(app) {
   app.get("/hello", (req, res) => {
     const message = "Sawasdee from Kad Café";
+    res.send(message);
   });
-  return message;
+  
 }
 
 // ---------- Bug 2: two answers to one request (Q6 again) ----------
@@ -26,8 +27,8 @@ function itemRoute(app) {
     const item = MENU.find((i) => i.id === req.params.id);
     if (!item) {
       res.status(404).json({ error: "Not on the menu" });
-    }
-    res.json({ ...item, currency: "THB" });
+    }else{
+    res.json({ ...item, currency: "THB" });}
   });
 }
 
@@ -37,7 +38,7 @@ function todayRoute(app) {
     res.send(`Menu item ${req.params.id}`);
   });
   app.get("/menu/today", (req, res) => {
-    res.send("Today: Khao Soi");
+    res.status(200).send("Today: Khao Soi");
   });
 }
 
