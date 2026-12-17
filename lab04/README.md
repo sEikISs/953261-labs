@@ -21,8 +21,15 @@ npm start        # http://localhost:3000   (stop with Ctrl + C)
 
 | Request | Answer |
 |---|---|
+| `GET /api/hello` | 200, `{ message: "Sawasdee from Kad Café" }` |
+| `GET /` | 200, static files from `public/` (`index.html`, `style.css`, `main.js`, `try.html`) |
 | `GET /api/shop` | 200, the shop |
-| _add one row for each of your routes_ | |
+| `GET /api/menu` | 200, all 9 items (or filtered by `?category=`) |
+| `GET /api/menu/:id` | 200, one menu item (or 404 if not found) |
+| `POST /api/orders` | 201, the created order (or 400 if invalid) |
+| `GET /api/orders` | 200, all saved orders |
+| `DELETE /api/orders/:id` | 204, no body (or 404 if not found) |
+| `GET /api/*` | 404, `{ error: "No route <METHOD> <originalUrl>" }` |
 
 ## Screenshot
 
