@@ -34,16 +34,18 @@ function itemRoute(app) {
 
 // ---------- Bug 3: the wrong route answers ----------
 function todayRoute(app) {
-  app.get("/menu/:id", (req, res) => {
-    res.send(`Menu item ${req.params.id}`);
-  });
+  
   app.get("/menu/today", (req, res) => {
     res.status(200).send("Today: Khao Soi");
+  });
+  app.get("/menu/:id", (req, res) => {
+    res.send(`Menu item ${req.params.id}`);
   });
 }
 
 // ---------- Bug 4: the order is empty ----------
 function orderRoute(app) {
+  app.use(express.json());
   app.post("/orders", (req, res) => {
     const { name } = req.body;
     res.status(201).send(`Order for ${name}`);
@@ -53,8 +55,11 @@ function orderRoute(app) {
 // ---------- Bug 5: table 2 exists, but nobody finds it ----------
 function tableRoute(app) {
   app.get("/tables/:id", (req, res) => {
-    const table = TABLES.find((t) => t.id === req.params.id);
-    if (!table) return res.status(404).send("No such table");
+    const id = Number(req.params.id);
+    const table = TABLES.find((t) => t.id === id);
+    if (!table) {
+      return res.status(404).send("No such table");
+    }
     res.send(`Table ${table.id} has ${table.seats} seats`);
   });
 }

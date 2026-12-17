@@ -22,20 +22,38 @@ app.get("/api/hello", (req, res) => {
 // Task 1 — serve the files in the public folder (index.html, style.css, main.js, try.html).
 //   Hint: one line, app.use( … )
 // TODO Task 1
-
+app.use(express.static("public"));
 // Task 5a — read JSON request bodies into req.body. It must be ABOVE the routes that use req.body.
 // TODO Task 5a
 
 // Task 2 — GET /api/shop → the shop object
 // TODO Task 2
-
+app.get("/api/shop", (req,res) => {
+  res.json(shop);
+});
 // Task 3 — GET /api/menu → all 9 items · GET /api/menu?category=drink → only that category
 //   Hint: req.query.category is undefined when there is no ?category=
 // TODO Task 3
+app.get(`/api/menu`, (req,res) => {
+  const { category } = req.query;
+  if (category){ 
+    return res.json(menu.filter((item) => item.category === category));
+  }
+  res.json(menu);
+});
 
 // Task 4 — GET /api/menu/F01 → one item · unknown id → 404 { error: "No menu item with id X99" }
 //   Hint: menu.find, then  return  the 404 answer
 // TODO Task 4
+
+app.get("/api/menu/:id", (req,res) => {
+  const item = menu.find((m) => m.id === req.params.id);
+
+  if(!item){
+    return res.status(404).json({ error:`No menu item with id ${req.params.id}`});
+  }
+  res.json(item);
+});
 
 // Task 5b — POST /api/orders with the body { "itemId": "D01", "qty": 2 }
 //   unknown itemId                       → 400 { error: "..." }
