@@ -32,8 +32,8 @@ _Order two items on your page and take a screenshot: save it as `screenshot.png`
 
 ## What I learned today
 
-_Write 2–3 sentences in your own words: what is the difference between 400 and 404? Why are your orders gone after a restart?_
+_oday I learned how to build and debug a REST API using Express 5, including setting up static files, parsing JSON request bodies with express.json(), and handling route parameters and query strings. I also learned the importance of validating input, converting string URL parameters to numbers when matching IDs, and returning the right HTTP status codes (200, 201, 204, 400, 404). Finally, I practiced keeping middleware and catch-all 404 routes in the proper order so requests are handled correctly._
 
 ## AI-use statement
 
-_Did you use an AI tool in this lab? If yes, which one and for what. If no, write "No AI tools used."_
+_yes i used ai in this work._
