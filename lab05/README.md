@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Name** | _your full name_ |
-| **Nickname** | _your nickname_ |
-| **Student ID** | _6xxxxxxxx_ |
+| **Name** | jiratheep subsanor |
+| **Nickname** | seiki |
+| **Student ID** | 692115009 |
 | **Section** | 701 |
 
 ## How to run
@@ -21,7 +21,10 @@ npm start        # http://localhost:3000   (stop with Ctrl + C)
 | Address | Template | Data it gets |
 |---|---|---|
 | `/` | `home.ejs` | `title`, `shop` |
-| _add one row for each of your routes_ | | |
+| `/menu` | `menu.ejs` | `title`, `items` (filtered by `?category=` when given) |
+| `/menu/:id` | `item.ejs` (or `404.ejs` if not found) | `title`, `item` (or `title: "Not found"`) |
+| `/about` | `about.ejs` | `title`, `shop` |
+| `*` (any other address) | `404.ejs` | `title: "Not found"` |
 
 ## Screenshot
 
@@ -31,8 +34,8 @@ _Take a screenshot of your /menu page: save it as `screenshot.png` in lab05 and 
 
 ## What I learned today
 
-_Write 2–3 sentences in your own words: what is the difference between `<% %>`, `<%= %>` and `<%- %>`? Why do we use partials?_
+In EJS, `<% %>` is used to run JavaScript code like loops and `if` statements without printing anything, `<%= %>` prints a value safely (escaping HTML), and `<%- %>` prints raw HTML so we should only use it for `include()`. We use partials (`head.ejs`, `header.ejs`, and `footer.ejs`) so we do not have to copy and paste the same layout code on every page, and if we want to update the navigation bar we only edit one file.
 
 ## AI-use statement
 
-_Did you use an AI tool in this lab? If yes, which one and for what. If no, write "No AI tools used."_
+Yes, I used an AI tool (Antigravity) to help write the EJS templates, Express routes in `app.js`, and `README.md` notes for Lab 5.
